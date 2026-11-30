@@ -3,33 +3,179 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>my tasks</title>
     
 
 </head>
 <body>
     <script>
-        class sample{
-            constructor(sid , sname)
-            {
-                this.sid = sid;
-                this.sname = sname;
-            }
-        }
-        display()
-        { 
-            console.log('SID = ${this.sid } & sname = ${this.sname}');
-        }
-        readdate()
-        {
-            this.sid = prompt("enter the sid");
-            this.sname = prompt("enter the s name ");
-        }
-        let s = new sample(1 , "poov");
-        s.display();
+        console.log("----------CLASSES AND OBJECTS");
 
-        let s1 = new sample(10 , "george");
+        CONSOLE.log("TASK 1 create the person class...........");
         
+     class Person {
+    constructor(name, age) {
+        this.name = name;
+        this.age = age;
+    }
+
+    greet() {
+        console.log(`Hi, my name is ${this.name} and I am ${this.age} years old.`);
+        }
+     }
+
+      let person1 = new Person("Alex", 25);
+  
+       person1.greet();
+
+
+       console.log("TASK 2 student grate system........");
+
+       class Student {
+    constructor(name, marks) {
+        this.name = name;
+        this.marks = marks;
+    }
+
+    getGrade() {
+        if (this.marks >= 90) {
+            return "A";
+        } else if (this.marks >= 75) {
+            return "B";
+        } else if (this.marks >= 50) {
+            return "C";
+        } else {
+            return "Fail";
+        }
+        }
+      }
+
+    let student1 = new Student("Alex", 95);
+    let student2 = new Student("John", 65);
+
+    console.log(student1.name + " Grade: " + student1.getGrade());
+    console.log(student2.name + " Grade: " + student2.getGrade());
+
+    console.log("TASK 3 bank account......");
+
+    class BankAccount {
+    constructor(accountHolder, balance) {
+        this.accountHolder = accountHolder;
+        this.balance = balance;
+    }
+
+    deposit(amount) {
+        this.balance += amount;
+        console.log(amount + " deposited successfully.");
+      }
+
+    withdraw(amount) {
+        if (amount <= this.balance) {
+            this.balance -= amount;
+            console.log(amount + " withdrawn successfully.");
+        } else {
+            console.log("Insufficient balance.");
+        }
+      }
+
+    checkBalance() {
+        console.log("Current balance: " + this.balance);
+       }
+     }
+
+   let account1 = new BankAccount("Alex", 5000);
+
+   account1.deposit(2000);
+   account1.withdraw(1000);
+   account1.checkBalance();
+
+   console.log("TASK 4 EMPLOYEE MANGER METHOD");
+
+         class Employee {
+    constructor(name, salary) {
+        this.name = name;
+        this.salary = salary;
+      }
+
+    getDetails() {
+        return `Name: ${this.name}, Salary: ${this.salary}`;
+         }
+       }
+
+    class Manager extends Employee {
+    constructor(name, salary, department) {
+        super(name, salary);
+        this.department = department;
+      }
+
+    getDetails() {
+        return super.getDetails() + `, Department: ${this.department}`;
+        }
+      }
+
+     let manager1 = new Manager("Alex", 50000, "IT");
+
+     console.log(manager1.getDetails());
+
+
+     console.log("TASK 6 vehicel electric car......");
+     
+       class Vehicle {
+    constructor(brand, speed) {
+        this.brand = brand;
+        this.speed = speed;
+    }
+
+    accelerate(value) {
+        this.speed += value;
+        console.log("Current speed: " + this.speed);
+       }
+     }
+
+     class ElectricCar extends Vehicle {
+     constructor(brand, speed, batteryLevel) {
+        super(brand, speed);
+        this.batteryLevel = batteryLevel;
+      }
+
+    chargeBattery() {
+        this.batteryLevel = 100;
+        console.log("Battery charged to " + this.batteryLevel + "%");
+        }
+     }
+
+     let car1 = new ElectricCar("Tesla", 50, 40);
+
+       car1.accelerate(20);
+       car1.chargeBattery();
+
+       console.log("TASK 7 user admin (access control)");
+
+       class User {
+    constructor(username) {
+        this.username = username;
+      }
+
+    login() {
+        console.log(this.username + " logged in successfully.");
+        }
+     }
+
+     class Admin extends User {
+      login() {
+        console.log("Admin " + this.username + " logged in successfully.");
+       }
+
+      deleteUser(username) {
+        console.log("User " + username + " deleted successfully.");
+       }
+     }
+
+     let admin1 = new Admin("Alex");
+
+       admin1.login();
+       admin1.deleteUser("John");
+
     </script>
     
 </body>

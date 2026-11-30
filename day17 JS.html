@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    
+
+</head>
+<body>
+    <script>
+        class sample{
+            constructor(sid , sname)
+            {
+                this.sid = sid;
+                this.sname = sname;
+            }
+        }
+        display()
+        { 
+            console.log('SID = ${this.sid } & sname = ${this.sname}');
+        }
+        readdate()
+        {
+            this.sid = prompt("enter the sid");
+            this.sname = prompt("enter the s name ");
+        }
+        let s = new sample(1 , "poov");
+        s.display();
+
+        let s1 = new sample(10 , "george");
+        
+    </script>
+    
+</body>
+</html>
